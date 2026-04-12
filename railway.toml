@@ -1,17 +1,6 @@
 # Railway Configuration for WebChat Project
-# This file defines multiple services for the monorepo deployment
+# Note: Railway v2 uses separate services, not monorepo config in railway.toml
+# This file is kept for reference, but you should create separate services in Railway dashboard
 
 [build]
-builder = "nixpacks"
-
-# Backend Service Configuration
-[deploy.backend]
-startCommand = "cd backend && alembic upgrade head && uvicorn src.main:socket_app --host 0.0.0.0 --port ${PORT:-8000}"
-restartPolicyType = "on_failure"
-restartPolicyMaxRetries = 10
-
-# Frontend Service Configuration
-[deploy.frontend]
-startCommand = "cd frontend && npm run build && npm install -g serve && serve -s dist -l ${PORT:-3000}"
-restartPolicyType = "on_failure"
-restartPolicyMaxRetries = 10
+builder = "railpack"

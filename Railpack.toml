@@ -1,0 +1,21 @@
+# Root Railpack.toml for combined frontend + backend deployment
+
+[phases.setup]
+pkgs = ["python311", "postgresql", "nodejs_20"]
+
+[phases.install]
+cmds = [
+    # Install backend dependencies
+    "cd backend && pip install -r requirements.txt",
+    # Install frontend dependencies
+    "cd ../frontend && npm install"
+]
+
+[phases.build]
+cmds = [
+    # Build frontend
+    "cd frontend && npm run build"
+]
+
+[start]
+cmd = "cd backend && alembic upgrade head && uvicorn src.main:socket_app --host 0.0.0.0 --port $PORT"

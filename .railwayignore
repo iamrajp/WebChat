@@ -1,0 +1,8 @@
+# Railway ignore file
+.git
+.venv
+__pycache__
+*.pyc
+node_modules
+.env
+.env.local
