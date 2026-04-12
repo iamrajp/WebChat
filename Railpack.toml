@@ -1,7 +1,7 @@
-# Root nixpacks.toml for combined frontend + backend deployment
+# Root Railpack.toml for combined frontend + backend deployment
 
 [phases.setup]
-nixPkgs = ["python311", "postgresql", "nodejs_20"]
+pkgs = ["python311", "postgresql", "nodejs_20"]
 
 [phases.install]
 cmds = [

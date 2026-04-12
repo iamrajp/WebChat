@@ -3,4 +3,4 @@
 # This file is kept for reference, but you should create separate services in Railway dashboard
 
 [build]
-builder = "nixpacks"
+builder = "railpack"
